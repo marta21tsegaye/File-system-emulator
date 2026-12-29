@@ -50,6 +50,10 @@ class TestFileSystem(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.fs.rm("/home")
 
+        # Verify that nothing was deleted
+        self.assertIn("home", self.fs.root.children)
+        self.assertIn("notes.txt", self.fs.resolve("/home").children)
+
     def test_duplicate_name(self):
         self.fs.mkdir("/home")
 
